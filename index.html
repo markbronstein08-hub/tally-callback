@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Returning to Tally</title>
+<title>Returning to Flux</title>
 <style>
   :root { color-scheme: light dark; --bg: #f2f2f7; --fg: #111; --muted: #6b6b70; --accent: #0e9f85; }
   @media (prefers-color-scheme: dark) { :root { --bg: #000; --fg: #f2f2f7; --muted: #9a9aa0; } }
@@ -20,15 +20,15 @@
 <body>
 <div class="card">
   <h1>Bank connected</h1>
-  <p id="msg">Taking you back to Tally…</p>
-  <a class="button" id="open" href="tally://bank-callback">Open Tally</a>
+  <p id="msg">Taking you back to Flux…</p>
+  <a class="button" id="open" href="tally://bank-callback">Open Flux</a>
 </div>
 <script>
-  // Hands the bank's one-time approval code back to the Tally app. Nothing is stored or sent anywhere else.
+  // Hands the bank's one-time approval code back to the Flux app. Nothing is stored or sent anywhere else.
   var target = "tally://bank-callback" + window.location.search;
   document.getElementById("open").href = target;
   if (!/[?&](code|error)=/.test(window.location.search)) {
-    document.getElementById("msg").textContent = "This page sends bank approvals back to the Tally app.";
+    document.getElementById("msg").textContent = "This page sends bank approvals back to the Flux app.";
   } else {
     window.location.replace(target);
   }
